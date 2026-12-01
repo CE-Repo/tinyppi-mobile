@@ -2,7 +2,7 @@
 # AGP 9.4 still calls a configuration API that Gradle 9.8 deprecates, so the
 # wrapper stays on 9.7.1 until it does not: a newer Gradle would only put a
 # deprecation warning back into every build.
-agp = "9.5.0"
+agp = "9.5.3"
 # Held at 2.4.10: 2.4.21 compiles suspend calls into instructions JaCoCo 0.8.15
 # cannot see run, which drops the coverage gate below full for no line of ours.
 kotlin = "2.4.10"
@@ -11,28 +11,28 @@ lifecycle = "2.11.0"
 activityCompose = "1.13.0"
 # The in-app browser (Custom Tabs) a person's TMDb page opens in.
 browser = "1.10.0"
-composeBom = "2026.09.00"
+composeBom = "2026.11.01"
 # Material 3 is pinned past the BOM on purpose. The expressive style - the
 # expressive theme itself, its motion scheme, the button group, the toggle
 # button, the loading indicator and the shape library - is internal in the
 # stable release and public only here. It brings the Compose runtime it was
 # built against with it, which is why the rest of Compose resolves higher
 # than the BOM pins it.
-material3 = "1.5.0-beta02"
+material3 = "1.6.0-alpha01"
 datastore = "1.3.0"
 okhttp = "5.5.1"
 retrofit = "3.0.0"
 retrofitSerialization = "1.0.0"
 serialization = "1.11.0"
 coil = "3.6.3"
-haze = "2.0.1"
+haze = "2.1.0"
 junit = "4.13.2"
 # Only for the tests, which need its virtual clock. Held to the coroutines the
 # lifecycle libraries already bring, so tests run on the library the app ships.
 coroutines = "1.10.2"
 # The tests that need Android itself (views, Compose, DataStore) run on the JVM
 # under Robolectric rather than on a device, so coverage counts every screen.
-robolectric = "4.17"
+robolectric = "4.18.1"
 androidxTestCore = "1.7.0"
 # Held to the analyser that filters what the Compose and serialization compiler
 # plugins generate; older ones count branches nobody wrote.
