@@ -45,7 +45,9 @@ val releaseSigning: ReleaseSigning? = run {
 
 android {
     namespace = "com.jamal2367.tinyppimobile"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         applicationId = "com.jamal2367.tinyppimobile"
