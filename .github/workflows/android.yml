@@ -42,13 +42,12 @@ jobs:
       # Named in full rather than left to the build to fetch on its own. The
       # runner image carries nothing as new as 37, so every run downloads it
       # anyway; naming it puts that where a failure is legible and pins which
-      # package it is. It is worth pinning: SDK 37 ships as
-      # `platforms;android-37.0`, not as the `android-37` that `compileSdk =
-      # 37` reads like.
+      # package it is. The minor release belongs to the name, and it has to be
+      # the one `compileSdk` in app/build.gradle.kts asks for.
       - name: Install the Android SDK the build compiles against
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd  # v4.0.4
         with:
-          packages: "platforms;android-37.0 build-tools;37.0.0"
+          packages: "platforms;android-37.2 build-tools;37.0.0"
 
       # The keystore never lives in the repository, so it arrives base64 in a
       # secret and is written out for this run only. With the secrets unset the
